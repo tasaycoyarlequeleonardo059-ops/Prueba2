@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title id="page-title">FF Store Perú</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <span class="logo" id="nav-logo">🔥 FF Store Perú</span>
+      <div class="nav-links">
+        <a href="#cuentas">Cuentas</a>
+        <a href="#diamantes">Diamantes</a>
+        <a href="#otros">Servicios</a>
+      </div>
+      <a class="btn-wa" id="nav-wa" href="#" target="_blank">💬 WhatsApp</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge">⚡ Entrega inmediata · Vendedor verificado</div>
+      <h1 id="hero-title">Tu cuenta de Free Fire al siguiente nivel</h1>
+      <p id="hero-sub">Cuentas con skins, pases de élite y diamantes. Entrega inmediata y garantizada.</p>
+      <div class="hero-btns">
+        <a class="btn-primary" id="hero-cta" href="#" target="_blank">Comprar ahora</a>
+        <a class="btn-ghost" href="#cuentas">Ver cuentas</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-n">500+</span><span class="stat-l">Ventas</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-n">100%</span><span class="stat-l">Garantía</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-n">24/7</span><span class="stat-l">Soporte</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="ff-icon">🔥</div>
+    </div>
+  </section>
+
+  <!-- CUENTAS -->
+  <section class="section" id="cuentas">
+    <div class="section-head">
+      <p class="label">Catálogo</p>
+      <h2>Cuentas disponibles</h2>
+      <p class="section-sub">Todas las cuentas incluyen acceso completo. Garantía de entrega.</p>
+    </div>
+    <div class="cards-grid" id="cuentas-grid"></div>
+    <p class="empty-msg hidden" id="cuentas-empty">Pronto agregaremos nuevas cuentas. Escríbenos para consultar disponibilidad.</p>
+  </section>
+
+  <!-- DIAMANTES -->
+  <section class="section section-dark" id="diamantes">
+    <div class="section-head">
+      <p class="label">Recarga</p>
+      <h2>Diamantes 💎</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,0.5)">Recarga directo en tu cuenta. Sin datos de más.</p>
+    </div>
+    <div class="diamonds-grid" id="diamantes-grid"></div>
+    <p class="empty-msg hidden" id="diamantes-empty" style="color:rgba(255,255,255,0.4)">Próximamente.</p>
+  </section>
+
+  <!-- OTROS SERVICIOS -->
+  <section class="section" id="otros">
+    <div class="section-head">
+      <p class="label">Más opciones</p>
+      <h2>Otros servicios</h2>
+    </div>
+    <div class="otros-grid" id="otros-grid"></div>
+    <p class="empty-msg hidden" id="otros-empty">Sin servicios adicionales por ahora.</p>
+  </section>
+
+  <!-- GARANTÍA -->
+  <section class="garantia">
+    <div class="garantia-inner">
+      <div class="g-item"><span class="g-icon">🛡️</span><strong>Garantía total</strong><p>Si hay algún problema, te devolvemos tu dinero o cambiamos la cuenta.</p></div>
+      <div class="g-item"><span class="g-icon">⚡</span><strong>Entrega inmediata</strong><p>Una vez confirmado el pago, recibes los datos al instante por WhatsApp.</p></div>
+      <div class="g-item"><span class="g-icon">🔒</span><strong>100% seguro</strong><p>Cuentas verificadas. No compartimos tus datos con nadie.</p></div>
+      <div class="g-item"><span class="g-icon">💬</span><strong>Soporte 24/7</strong><p>Escríbenos a cualquier hora, te respondemos rápido.</p></div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-final">
+    <h2>¿Listo para jugar al máximo?</h2>
+    <p>Escríbenos por WhatsApp y te atendemos al instante.</p>
+    <a class="btn-primary large" id="cta-final-btn" href="#" target="_blank">Escribir ahora 💬</a>
+  </section>
+
+  <footer>
+    <p id="footer-text">FF Store Perú — Vendedor verificado</p>
+    <a href="admin.html" style="display:block;margin-top:8px;font-size:0.7rem;opacity:0.2;color:white;text-decoration:none;">Admin</a>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

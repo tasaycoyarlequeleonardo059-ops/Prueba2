@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin — FF Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="admin.css"/>
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div id="login-screen">
+    <div class="login-box">
+      <div class="login-logo">🔥</div>
+      <h1>FF Store Admin</h1>
+      <p>Ingresa tus credenciales</p>
+      <div id="login-error" class="alert-error hidden">Usuario o contraseña incorrectos</div>
+      <div class="form-group"><label>Usuario</label><input type="text" id="login-user" placeholder="admin"/></div>
+      <div class="form-group"><label>Contraseña</label><input type="password" id="login-pass" placeholder="••••••"/></div>
+      <button class="btn-primary" onclick="doLogin()">Ingresar</button>
+    </div>
+  </div>
+
+  <!-- PANEL -->
+  <div id="admin-panel" class="hidden">
+    <aside class="sidebar">
+      <div class="sidebar-logo">🔥 FF Admin</div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-tab="cuentas">Cuentas</a>
+        <a href="#" class="nav-item" data-tab="diamantes">Diamantes</a>
+        <a href="#" class="nav-item" data-tab="otros">Otros servicios</a>
+        <a href="#" class="nav-item" data-tab="textos">Textos</a>
+        <a href="#" class="nav-item" data-tab="contacto">WhatsApp</a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="index.html" target="_blank" class="btn-outline">Ver página</a>
+        <button class="btn-logout" onclick="doLogout()">Salir</button>
+      </div>
+    </aside>
+
+    <main class="content">
+
+      <!-- CUENTAS -->
+      <div class="tab-content" id="tab-cuentas">
+        <div class="content-header">
+          <h2>Cuentas disponibles</h2>
+          <button class="btn-primary" onclick="openModal('cuenta')">+ Agregar cuenta</button>
+        </div>
+        <p class="hint">Cada cuenta aparece como una tarjeta en la página. Puedes subir una foto de la cuenta.</p>
+        <div id="cuentas-list"></div>
+        <p class="empty-msg hidden" id="cuentas-empty-admin">Sin cuentas. Agrega la primera.</p>
+      </div>
+
+      <!-- DIAMANTES -->
+      <div class="tab-content hidden" id="tab-diamantes">
+        <div class="content-header">
+          <h2>Paquetes de diamantes</h2>
+          <button class="btn-primary" onclick="openModal('diamante')">+ Agregar paquete</button>
+        </div>
+        <p class="hint">Define los paquetes de recarga que ofreces.</p>
+        <div id="diamantes-list"></div>
+        <p class="empty-msg hidden" id="diamantes-empty-admin">Sin paquetes. Agrega el primero.</p>
+      </div>
+
+      <!-- OTROS -->
+      <div class="tab-content hidden" id="tab-otros">
+        <div class="content-header">
+          <h2>Otros servicios</h2>
+          <button class="btn-primary" onclick="openModal('otro')">+ Agregar servicio</button>
+        </div>
+        <div id="otros-list"></div>
+        <p class="empty-msg hidden" id="otros-empty-admin">Sin servicios adicionales.</p>
+      </div>
+
+      <!-- TEXTOS -->
+      <div class="tab-content hidden" id="tab-textos">
+        <div class="content-header"><h2>Textos de la página</h2></div>
+        <div class="form-section">
+          <div class="form-group"><label>Nombre del negocio</label><input type="text" id="txt-nombre"/></div>
+          <div class="form-group"><label>Título principal (hero)</label><input type="text" id="txt-hero-title"/></div>
+          <div class="form-group"><label>Descripción del hero</label><textarea id="txt-hero-sub" rows="2"></textarea></div>
+          <div class="form-group"><label>Pie de página</label><input type="text" id="txt-footer"/></div>
+          <button class="btn-primary" onclick="saveTextos()">Guardar</button>
+          <span class="save-msg hidden" id="textos-saved">✓ Guardado</span>
+        </div>
+      </div>
+
+      <!-- WHATSAPP -->
+      <div class="tab-content hidden" id="tab-contacto">
+        <div class="content-header"><h2>WhatsApp</h2></div>
+        <div class="form-section">
+          <div class="form-group"><label>Número (con código de país, sin +)</label><input type="text" id="txt-wa" placeholder="51999999999"/><small>Ej: 51937549052</small></div>
+          <div class="form-group"><label>Mensaje automático</label><input type="text" id="txt-wa-msg"/></div>
+          <button class="btn-primary" onclick="saveContacto()">Guardar</button>
+          <span class="save-msg hidden" id="contacto-saved">✓ Guardado</span>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- MODAL CUENTA -->
+  <div class="modal-overlay hidden" id="modal-cuenta">
+    <div class="modal">
+      <div class="modal-header"><h3 id="cuenta-modal-title">Agregar cuenta</h3><button class="modal-close" onclick="closeModal('cuenta')">✕</button></div>
+      <div class="form-group"><label>Nombre de la cuenta</label><input type="text" id="c-nombre" placeholder="Cuenta Pro"/></div>
+      <div class="form-group"><label>Nivel / rango</label><input type="text" id="c-nivel" placeholder="Nivel 60+"/></div>
+      <div class="form-group"><label>Descripción</label><textarea id="c-desc" rows="2" placeholder="Skins, emotes, pase élite..."></textarea></div>
+      <div class="form-group"><label>Precio</label><input type="text" id="c-precio" placeholder="S/ 80"/></div>
+      <div class="form-group"><label>Badge (opcional)</label>
+        <select id="c-badge"><option value="">Sin badge</option><option value="POPULAR">POPULAR</option><option value="TOP">TOP</option><option value="NUEVO">NUEVO</option><option value="OFERTA">OFERTA</option></select>
+      </div>
+      <div class="form-group"><label>Foto de la cuenta (opcional)</label><input type="file" id="c-imagen" accept="image/*" onchange="previewImg(this,'c-preview')"/><img id="c-preview" src="" style="display:none;max-width:100%;border-radius:8px;margin-top:8px;max-height:160px;object-fit:cover;"/></div>
+      <input type="hidden" id="c-edit-id"/>
+      <div class="modal-footer"><button class="btn-outline" onclick="closeModal('cuenta')">Cancelar</button><button class="btn-primary" onclick="saveCuenta()">Guardar</button></div>
+    </div>
+  </div>
+
+  <!-- MODAL DIAMANTE -->
+  <div class="modal-overlay hidden" id="modal-diamante">
+    <div class="modal">
+      <div class="modal-header"><h3 id="d-modal-title">Agregar paquete</h3><button class="modal-close" onclick="closeModal('diamante')">✕</button></div>
+      <div class="form-group"><label>Cantidad de diamantes</label><input type="text" id="d-cantidad" placeholder="310 💎"/></div>
+      <div class="form-group"><label>Precio</label><input type="text" id="d-precio" placeholder="S/ 20"/></div>
+      <div class="form-group"><label>Tiempo de entrega</label><input type="text" id="d-entrega" placeholder="Inmediata"/></div>
+      <input type="hidden" id="d-edit-id"/>
+      <div class="modal-footer"><button class="btn-outline" onclick="closeModal('diamante')">Cancelar</button><button class="btn-primary" onclick="saveDiamante()">Guardar</button></div>
+    </div>
+  </div>
+
+  <!-- MODAL OTRO -->
+  <div class="modal-overlay hidden" id="modal-otro">
+    <div class="modal">
+      <div class="modal-header"><h3 id="o-modal-title">Agregar servicio</h3><button class="modal-close" onclick="closeModal('otro')">✕</button></div>
+      <div class="form-group"><label>Ícono (emoji)</label><input type="text" id="o-icono" placeholder="🏆" maxlength="4"/></div>
+      <div class="form-group"><label>Nombre</label><input type="text" id="o-nombre" placeholder="Pase de Élite"/></div>
+      <div class="form-group"><label>Precio</label><input type="text" id="o-precio" placeholder="S/ 15"/></div>
+      <div class="form-group"><label>Descripción</label><textarea id="o-desc" rows="2"></textarea></div>
+      <input type="hidden" id="o-edit-id"/>
+      <div class="modal-footer"><button class="btn-outline" onclick="closeModal('otro')">Cancelar</button><button class="btn-primary" onclick="saveOtro()">Guardar</button></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
